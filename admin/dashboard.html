@@ -1,0 +1,149 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CREE</title>
+  <link rel="stylesheet" href="/blog-cree/css/style.min.css" />
+</head>
+<body>
+  <main class="container section">
+    <section class="glass hero fade-in-up" style="padding:2rem;">
+      <h1>Panel Administrativo CREE</h1>
+      <p>Gestion de contenidos institucionales.</p>
+      <div class="cta-group admin-toolbar">
+        <button class="btn" id="logoutBtn">Cerrar sesion</button>
+        <button class="btn" id="themeToggleAdmin">Modo oscuro</button>
+        <button class="btn" id="refreshBtn">Actualizar</button>
+        <a class="btn" href="/blog-cree/index.html">Volver al portal</a>
+      </div>
+      <div id="adminStatus" class="admin-status">Panel listo.</div>
+    </section>
+
+    <section class="section">
+      <h2>Estadisticas</h2>
+      <div class="kpis">
+        <article class="glass kpi"><strong id="statPosts">0</strong><span>Noticias</span></article>
+        <article class="glass kpi"><strong id="statEvents">0</strong><span>Eventos</span></article>
+        <article class="glass kpi"><strong id="statCategories">0</strong><span>Categorias</span></article>
+        <article class="glass kpi"><strong id="statUsers">0</strong><span>Usuarios</span></article>
+        <article class="glass kpi"><strong id="statAdmins">0</strong><span>Admins</span></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="glass form-glass">
+        <h3>Busqueda rapida</h3>
+        <input id="searchAdmin" placeholder="Buscar por titulo, categoria o usuario..." />
+      </div>
+    </section>
+
+    <section class="section grid">
+      <article class="glass form-glass">
+        <h3>Nueva noticia</h3>
+        <form id="postForm">
+          <div class="form-group"><input name="titulo" placeholder="Titulo" required /></div>
+          <div class="form-group"><textarea name="contenido" placeholder="Contenido" required></textarea></div>
+          <div class="form-group"><input name="resumen" placeholder="Resumen" required /></div>
+          <div class="form-group"><input name="imagen_url" placeholder="URL Imagen" /></div>
+          <div class="form-group">
+            <select name="categoria_id" id="postCategorySelect" required>
+              <option value="">Seleccionar categoria</option>
+            </select>
+          </div>
+          <details class="admin-inline-box">
+            <summary>Agregar categoria rapida</summary>
+            <div class="form-group"><input id="quickCategoryName" placeholder="Nombre categoria" /></div>
+            <div class="form-group"><input id="quickCategoryDesc" placeholder="Descripcion categoria" /></div>
+            <button class="btn" type="button" id="quickAddCategoryBtn">Crear categoria</button>
+          </details>
+          <button class="btn" type="submit">Guardar noticia</button>
+        </form>
+      </article>
+
+      <article class="glass form-glass">
+        <h3>Nuevo evento</h3>
+        <form id="eventForm">
+          <div class="form-group"><input name="titulo" placeholder="Titulo" required /></div>
+          <div class="form-group"><textarea name="descripcion" placeholder="Descripcion" required></textarea></div>
+          <div class="form-group"><input name="fecha_evento" type="date" required /></div>
+          <div class="form-group"><input name="lugar" placeholder="Lugar" /></div>
+          <button class="btn" type="submit">Guardar evento</button>
+        </form>
+      </article>
+
+      <article class="glass form-glass">
+        <h3>Nueva categoria</h3>
+        <form id="categoryForm">
+          <div class="form-group"><input name="nombre" placeholder="Nombre" required /></div>
+          <div class="form-group"><input name="descripcion" placeholder="Descripcion" /></div>
+          <button class="btn" type="submit">Guardar categoria</button>
+        </form>
+      </article>
+
+      <article class="glass form-glass">
+        <h3>Nuevo usuario</h3>
+        <form id="userForm">
+          <div class="form-group"><input name="username" placeholder="Usuario" required /></div>
+          <div class="form-group"><input name="email" type="email" placeholder="Email" required /></div>
+          <div class="form-group"><input name="password" type="password" placeholder="Contrasena" required /></div>
+          <div class="form-group">
+            <select name="role">
+              <option value="usuario">Usuario</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Crear usuario</button>
+        </form>
+      </article>
+
+      <article class="glass form-glass">
+        <h3>Seccion publicada por admin</h3>
+        <form id="sectionForm">
+          <div class="form-group"><input name="titulo" placeholder="Titulo de la seccion" required /></div>
+          <div class="form-group"><input name="categoria" placeholder="Categoria" required /></div>
+          <div class="form-group"><textarea name="contenido" placeholder="Contenido a publicar" required></textarea></div>
+          <div class="form-group">
+            <label><input type="checkbox" name="publicado" value="1" checked /> Publicado</label>
+          </div>
+          <button class="btn" type="submit">Publicar seccion</button>
+        </form>
+      </article>
+
+      <article class="glass form-glass">
+        <h3>Nuevo profesor</h3>
+        <form id="teacherForm">
+          <div class="form-group"><input name="nombre" placeholder="Nombre completo" required /></div>
+          <div class="form-group"><input name="materia" placeholder="Materia" required /></div>
+          <div class="form-group"><input name="especialidad" placeholder="Especialidad" /></div>
+          <div class="form-group"><input name="imagen_url" placeholder="URL imagen perfil (portada)" /></div>
+          <div class="form-group"><textarea name="biografia" placeholder="Biografia" required></textarea></div>
+          <button class="btn" type="submit">Guardar profesor</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Listados editables</h2>
+      <div class="grid admin-lists">
+        <article class="glass form-glass"><h3>Noticias</h3><ul id="listPosts"></ul></article>
+        <article class="glass form-glass"><h3>Eventos</h3><ul id="listEvents"></ul></article>
+        <article class="glass form-glass"><h3>Categorias</h3><ul id="listCategories"></ul></article>
+        <article class="glass form-glass"><h3>Secciones Admin</h3><ul id="listSections"></ul></article>
+        <article class="glass form-glass"><h3>Profesores</h3><ul id="listTeachers"></ul></article>
+        <article class="glass form-glass"><h3>Administradores</h3><ul id="listAdmins"></ul></article>
+        <article class="glass form-glass"><h3>Usuarios</h3><ul id="listUsers"></ul></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="glass form-glass">
+        <h3>Actividad reciente</h3>
+        <ul id="activityLog"></ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="/blog-cree/admin/admin.js"></script>
+</body>
+</html>
